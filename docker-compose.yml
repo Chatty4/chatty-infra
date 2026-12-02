@@ -268,8 +268,9 @@ services:
         condition: service_healthy
 
   # Attachment labeler (CHAT-299), labeler stage of chatty-chat's Dockerfile: reads unlabeled
-  # attachments from MinIO and saves colors, labels and text for search (Phase 3 adds the job).
-  # Not started by `docker compose up -d` until then: run it with --profile labeler.
+  # attachments from MinIO and saves colors, labels and text for search (python -m app.jobs.label_attachments).
+  # Not started by `docker compose up -d`: its image is ~400 MB bigger and needs more memory, so run it
+  # with --profile labeler. Not deployed on the server (README, Deploy).
   labeler:
     build:
       context: ../chatty-chat
